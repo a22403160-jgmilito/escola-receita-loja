@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ estudante.nome }}</title>
+</head>
+<body>
+    <h1>{{ estudante.nome }}</h1>
+    <ul>
+        {% for curso in cursos %}
+            <li>{{ curso.nome }} ({{ curso.idioma }}) — Professor: {{ curso.professor.nome }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

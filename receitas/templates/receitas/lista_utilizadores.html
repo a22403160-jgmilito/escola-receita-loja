@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Utilizadores</title>
+</head>
+<body>
+    <h1>Utilizadores:</h1>
+    <ul>
+        {% for utilizador in utilizadores %}
+            <li>
+                {{ utilizador.nome }}
+                <ul>
+                    <li>
+                        Receitas criadas:
+                        <ul>
+                            {% for receita in utilizador.receitas.all %}
+                                <li>{{ receita.nome }}</li>
+                            {% empty %}
+                                <li>Nenhuma</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    <li>
+                        Receitas favoritas:
+                        <ul>
+                            {% for receita in utilizador.receitas_favoritas.all %}
+                                <li>{{ receita.nome }}</li>
+                            {% empty %}
+                                <li>Nenhuma</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

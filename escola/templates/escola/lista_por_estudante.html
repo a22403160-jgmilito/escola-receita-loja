@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Escola - estudantes</title>
+</head>
+<body>
+    <h1>Estudantes:</h1>
+    <ul>
+        {% for estudante in estudantes %}
+            <li>
+                {{ estudante.nome }}
+                <ul>
+                    {% for curso in estudante.cursos.all %}
+                        <li><a href="{% url 'detalhe_curso' curso.id %}">{{ curso.nome }} ({{ curso.idioma }})</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

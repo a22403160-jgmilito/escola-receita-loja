@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Loja - categorias</title>
+</head>
+<body>
+    <h1>Categorias:</h1>
+    <ul>
+        {% for categoria in categorias %}
+            <li>
+                {{ categoria.nome }}
+                <ul>
+                    {% for produto in categoria.produtos.all %}
+                        <li>{{ produto.nome }} — {{ produto.preco }} €</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

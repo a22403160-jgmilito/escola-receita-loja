@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+</head>
+<body>
+    <h1>Clientes:</h1>
+    <ul>
+        {% for cliente in clientes %}
+            <li>
+                {{ cliente.nome }} — {{ cliente.endereco.rua }}, {{ cliente.endereco.cidade }}
+                <ul>
+                    {% for pedido in cliente.pedidos.all %}
+                        <li>
+                            Pedido {{ pedido.id }} ({{ pedido.data }}):
+                            <ul>
+                                {% for item in pedido.itens.all %}
+                                    <li>{{ item.quantidade }}x {{ item.produto.nome }}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    {% empty %}
+                        <li>Sem pedidos</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
