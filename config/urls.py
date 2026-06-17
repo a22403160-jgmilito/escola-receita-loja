@@ -17,10 +17,14 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from plataforma.api import api as plataforma_api
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("escola/", include("escola.urls")),
     path("receitas/", include("receitas.urls")),
     path("loja/", include("loja.urls")),
-]
+    path("api/", plataforma_api.urls),   # API Ninja
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
